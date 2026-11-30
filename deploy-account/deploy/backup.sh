@@ -12,7 +12,7 @@ sha256sum "backups/pgdump-${STAMP}.dump" >> backups/SHA256SUMS
 # 本地保留 14 天
 find backups -name 'pgdump-*.dump' -mtime +14 -delete
 if [ "${OSS_SYNC:-0}" = "1" ]; then
-  ossutil cp -r backups/ "${OSS_BUCKET_URL}/jiangruan-account-backups/" --update
+  ossutil -c /opt/jiangruan-account/.ossutilconfig cp -r backups/ "${OSS_BUCKET_URL}/jiangruan-account-backups/" --update
   echo "oss sync done"
 else
   echo "OSS_SYNC not enabled, local backup only"
