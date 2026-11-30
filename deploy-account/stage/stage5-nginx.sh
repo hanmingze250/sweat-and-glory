@@ -1,7 +1,8 @@
 #!/bin/bash
-# jiangruan-account stage5: add /account/ location to jiangruansoft.com server block, test, reload, public self-test
+# jiangruan-account stage5 v2: add /account/ location right after server_name line of jiangruansoft.com block
 set -e
 F=/etc/nginx/sites-available/default
+grep -n "location" "$F" | head -20
 if grep -q "location /account/" "$F"; then
   echo "already present, skip insert"
 else
@@ -24,10 +25,10 @@ snippet = """
 """
 anchor = 'server_name www.jiangruansoft.com jiangruansoft.com;'
 i = s.index(anchor)
-j = s.index('\n    location / {', i)
+j = s.index('\n', i) + 1
 s = s[:j] + snippet + s[j:]
 open(p, 'w').write(s)
-print('inserted /account/ location')
+print('inserted /account/ location after server_name line')
 PY
   if ! nginx -t; then
     echo "nginx -t failed, restoring backup"
