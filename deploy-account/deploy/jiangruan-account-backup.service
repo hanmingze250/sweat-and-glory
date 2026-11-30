@@ -1,0 +1,7 @@
+[Unit]
+Description=Jiangruan Account daily backup
+
+[Service]
+Type=oneshot
+User=jiangruan
+ExecStart=/opt/jiangruan-account/deploy/backup.sh

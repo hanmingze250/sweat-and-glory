@@ -1,0 +1,36 @@
+{
+  "name": "jiangruan-account",
+  "version": "1.0.0",
+  "private": true,
+  "description": "江软新兴账号 — 公司统一账号服务 (internal: jiangruan-account)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/src/server.js",
+    "build": "tsc -p tsconfig.build.json",
+    "migrate": "tsx src/migrate.ts",
+    "test": "vitest run",
+    "keygen": "tsx scripts/keygen.ts",
+    "backup": "tsx scripts/backup.ts",
+    "restore-drill": "tsx scripts/restore-drill.ts",
+    "admin": "tsx scripts/admin-cli.ts"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "^11.3.0",
+    "argon2": "^0.45.2",
+    "fastify": "^5.12.8",
+    "jose": "^6.2.18",
+    "pg": "^8.23.1",
+    "svg-captcha": "^1.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
