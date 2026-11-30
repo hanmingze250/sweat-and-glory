@@ -6,7 +6,7 @@ import { registerCommerceRoutes } from './routes/commerce.js';
 import { registerAdminRoutes } from './routes/admin.js';
 const PUBLIC_PATHS = [/^\/v1\/health$/, /^\/v1\/captcha$/, /^\/v1\/auth\/(register|login|deactivate\/cancel)$/, /^\/v1\/auth\/refresh$/, /^\/v1\/payments\/[^/]+\/callback$/, /^\/v1\/admin\//];
 export async function buildApp(pool, cfg) {
-    const app = Fastify({ logger: { redact: ['req.headers.authorization', 'req.body.password', 'req.body.oldPassword', 'req.body.newPassword'] } });
+    const app = Fastify({ trustProxy: ['127.0.0.1'], logger: { redact: ['req.headers.authorization', 'req.body.password', 'req.body.oldPassword', 'req.body.newPassword'] } });
     await app.register(rateLimit, { max: 300, timeWindow: '1 minute' });
     app.setErrorHandler((e, req, reply) => {
         if (e.validation) {
