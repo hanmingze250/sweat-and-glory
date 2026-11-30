@@ -1,7 +1,7 @@
 #!/bin/bash
 # jiangruan-account stage3 v2: pull package via jsDelivr (pinned commit), verify sha256 per file, install, start
 set -e
-COMMIT=98e3af638a1b3107b614746a405a0fb9b8112791
+COMMIT=ea626ea915524b1d5fec1c0ade90ce86cca30fb2
 BASE="https://cdn.jsdelivr.net/gh/hanmingze250/sweat-and-glory@${COMMIT}/deploy-account"
 DEST=/opt/jiangruan-account
 mkdir -p "$DEST"
@@ -19,7 +19,7 @@ e20853a77a75f01d34ac646a671cfc9191b4f1c9f396dde22e36bf4ba8cfe63d  dist/scripts/k
 5830e8bc63d6ecfeb0e38d216614b50af71ac607d7d8ae7ad6b808b0375b851c  dist/scripts/restore-drill.js
 843ef554d5005228c0d0b8da503ec8feadf3d840af14e7d1a17bfe0f88ebdc9f  dist/src/adapters/payment.js
 97251165fb5b1e3607c7fd29b9f748ffb9a0ba48b18055471d28fdcb4b1b4c9e  dist/src/adapters/sms.js
-eec81ae65a84c669e9ab94895478bc8b4327cb9cdbc3fdd695d183c7a797afb9  dist/src/app.js
+c6fa9f0ee6f20d99dc8d233d502eb26f3cc5bbe512a8dfc8cfa070fedeaf051e  dist/src/app.js
 b8fe31734fd5ce96dd61b4fd58f3feae97374e6a435b6b90b973882f71d1f5a3  dist/src/config.js
 b83f7c81362f625de2004a52560f6d8a3f6e811bf81ff313f73b2f02656311ad  dist/src/db.js
 a191e3bf2f69f811cf0150495cf8b1d1ad63d368a793163317244c98f3e6922b  dist/src/lib/audit.js
