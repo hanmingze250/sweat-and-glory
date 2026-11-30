@@ -1,7 +1,7 @@
 #!/bin/bash
-# jiangruan-account stage3: pull package via jsDelivr (pinned commit), verify sha256 per file, install, start
+# jiangruan-account stage3 v2: pull package via jsDelivr (pinned commit), verify sha256 per file, install, start
 set -e
-COMMIT=44713c5c8e06459658ca2860f685286946d0f1fc
+COMMIT=98e3af638a1b3107b614746a405a0fb9b8112791
 BASE="https://cdn.jsdelivr.net/gh/hanmingze250/sweat-and-glory@${COMMIT}/deploy-account"
 DEST=/opt/jiangruan-account
 mkdir -p "$DEST"
@@ -14,9 +14,9 @@ a881add7bbd15b5dd9a27ad483377d91252e29c1f6bfe51243718a6e2c05b2a2  deploy/backup.
 78386da8a059fa8c08012a735d3f1a44466386bdf7f8fc43ad2693e7330bd1d4  deploy/jiangruan-account.service
 b5293df97ed95357db5abf576c6df09551cafbcce1fde7c108ae8b774655a6ae  deploy/nginx-account-location.conf
 e46244d98f82b65fdd2019952b6981a1875cfe1fe6efd17ccb91e826a8421169  dist/scripts/admin-cli.js
-b2f16ec36a3105e1d90e12eb087829e696689a1e5e287ef961b6065b7782c728  dist/scripts/backup.js
-416982493369c01897c14b7beca2d2b306fb7d7893ed5df85e2f9e7b32da8c65  dist/scripts/keygen.js
-a94972b1eb610059e8980817ab9bbe3dca14ae5c7c7fcd4e584a35278b0e8a19  dist/scripts/restore-drill.js
+42ae1159b27e26a9f2ba33b633945094280b9fc136aaae1376a85e5be5c1a3e6  dist/scripts/backup.js
+e20853a77a75f01d34ac646a671cfc9191b4f1c9f396dde22e36bf4ba8cfe63d  dist/scripts/keygen.js
+5830e8bc63d6ecfeb0e38d216614b50af71ac607d7d8ae7ad6b808b0375b851c  dist/scripts/restore-drill.js
 843ef554d5005228c0d0b8da503ec8feadf3d840af14e7d1a17bfe0f88ebdc9f  dist/src/adapters/payment.js
 97251165fb5b1e3607c7fd29b9f748ffb9a0ba48b18055471d28fdcb4b1b4c9e  dist/src/adapters/sms.js
 eec81ae65a84c669e9ab94895478bc8b4327cb9cdbc3fdd695d183c7a797afb9  dist/src/app.js
@@ -47,6 +47,7 @@ while read -r hash rel; do
 done < /tmp/jr-manifest.txt
 [ "$FAIL" = "0" ] || { echo "STAGE3 ABORT: pull/verify failed"; exit 1; }
 echo "all files pulled and verified"
+rm -rf dist/secrets
 npm ci --omit=dev --registry https://registry.npmmirror.com > /tmp/jr-npm.log 2>&1 || npm ci --omit=dev >> /tmp/jr-npm.log 2>&1 || { echo "STAGE3 ABORT: npm ci failed"; tail -5 /tmp/jr-npm.log; exit 1; }
 if [ ! -f secrets/generated-secrets.txt ]; then node dist/scripts/keygen.js; fi
 DBPASS=$(cat .dbpass)
