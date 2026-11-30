@@ -33,6 +33,10 @@ const admin = new Client({ connectionString: adminUrl });
 await admin.connect();
 await admin.query('DROP DATABASE IF EXISTS jiangruan_account_drill');
 await admin.query('CREATE DATABASE jiangruan_account_drill');
+const appUser = new URL(srcUrl).username;
+if (!/^[a-z_][a-z0-9_]*$/.test(appUser))
+    throw new Error('unexpected app db user');
+await admin.query(`ALTER DATABASE jiangruan_account_drill OWNER TO "${appUser}"`);
 await admin.end();
 const drillUrl = srcUrl.replace(/\/[^/]+$/, '/jiangruan_account_drill');
 process.env.DATABASE_URL = drillUrl;
