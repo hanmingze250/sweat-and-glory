@@ -1,5 +1,19 @@
 import { Client } from 'pg';
 import { readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { existsSync as _exists } from 'node:fs';
+/** 从脚本所在目录向上找到含 package.json 的工程根（兼容 scripts/ 与 dist/scripts/ 两种布局）。 */
+function projectRoot() {
+    let d = dirname(fileURLToPath(import.meta.url));
+    while (!_exists(join(d, 'package.json'))) {
+        const p = dirname(d);
+        if (p === d)
+            throw new Error('project root not found');
+        d = p;
+    }
+    return d;
+}
 /**
  * 恢复演练：取 backups/ 最新一份 → 恢复进临时库 jiangruan_account_drill →
  * 按订单重建权益 → 与备份中的权益/订单计数核对 → 删临时库并打印演练记录。
@@ -9,12 +23,12 @@ const adminUrl = process.env.ADMIN_DATABASE_URL;
 const srcUrl = process.env.DATABASE_URL;
 if (!adminUrl || !srcUrl)
     throw new Error('need DATABASE_URL and ADMIN_DATABASE_URL');
-const backupsDir = new URL('../backups/', import.meta.url);
+const backupsDir = join(projectRoot(), 'backups');
 const latest = readdirSync(backupsDir).sort().at(-1);
 if (!latest)
     throw new Error('no backup found');
-const dir = new URL(`${latest}/`, backupsDir);
-const manifest = JSON.parse(readFileSync(new URL('manifest.json', dir), 'utf8'));
+const dir = join(backupsDir, latest);
+const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'));
 const admin = new Client({ connectionString: adminUrl });
 await admin.connect();
 await admin.query('DROP DATABASE IF EXISTS jiangruan_account_drill');
@@ -27,7 +41,7 @@ const pool = makePool(drillUrl);
 await runMigrations(pool);
 const ORDER = ['projects', 'users', 'user_phones', 'products', 'orders', 'order_events', 'entitlements', 'devices'];
 for (const t of ORDER) {
-    const rows = JSON.parse(readFileSync(new URL(`${t}.json`, dir), 'utf8'));
+    const rows = JSON.parse(readFileSync(join(dir, `${t}.json`), 'utf8'));
     for (const row of rows) {
         const cols = Object.keys(row);
         await pool.query(`INSERT INTO ${t}(${cols.join(',')}) VALUES (${cols.map((_, i) => `$${i + 1}`).join(',')}) ON CONFLICT DO NOTHING`, cols.map((c) => row[c]));

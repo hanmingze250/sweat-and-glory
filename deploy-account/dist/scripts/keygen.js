@@ -1,10 +1,24 @@
 import { generateKeyPairSync, randomBytes } from 'node:crypto';
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { existsSync as _exists } from 'node:fs';
+/** 从脚本所在目录向上找到含 package.json 的工程根（兼容 scripts/ 与 dist/scripts/ 两种布局）。 */
+function projectRoot() {
+    let d = dirname(fileURLToPath(import.meta.url));
+    while (!_exists(join(d, 'package.json'))) {
+        const p = dirname(d);
+        if (p === d)
+            throw new Error('project root not found');
+        d = p;
+    }
+    return d;
+}
 /** 生成两对 Ed25519 密钥（登录令牌/权益凭证分离）+ 手机号密钥 + 模拟支付/管理员密钥，写入 secrets/。已存在则拒绝覆盖。 */
-const dir = new URL('../secrets/', import.meta.url);
+const dir = join(projectRoot(), 'secrets');
 mkdirSync(dir, { recursive: true });
 function write(name, content) {
-    const p = new URL(name, dir);
+    const p = join(dir, name);
     if (existsSync(p))
         throw new Error(`refuse to overwrite existing ${name}`);
     writeFileSync(p, content, { mode: 0o600 });
