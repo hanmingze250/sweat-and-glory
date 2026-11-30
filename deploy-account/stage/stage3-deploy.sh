@@ -51,8 +51,7 @@ rm -rf dist/secrets
 npm ci --omit=dev --registry https://registry.npmmirror.com > /tmp/jr-npm.log 2>&1 || npm ci --omit=dev >> /tmp/jr-npm.log 2>&1 || { echo "STAGE3 ABORT: npm ci failed"; tail -5 /tmp/jr-npm.log; exit 1; }
 if [ ! -f secrets/generated-secrets.txt ]; then node dist/scripts/keygen.js; fi
 DBPASS=$(cat .dbpass)
-if [ ! -f .env ]; then
-  { echo "DATABASE_URL=postgres://jiangruan_account:${DBPASS}@127.0.0.1:5432/jiangruan_account"
+{ echo "DATABASE_URL=postgres://jiangruan_account:${DBPASS}@127.0.0.1:5432/jiangruan_account"
     echo "PORT=8388"; echo "HOST=127.0.0.1"
     echo "AUTH_PRIVATE_KEY_PATH=/opt/jiangruan-account/secrets/auth_private.pem"
     echo "AUTH_PUBLIC_KEY_PATH=/opt/jiangruan-account/secrets/auth_public.pem"
@@ -61,7 +60,6 @@ if [ ! -f .env ]; then
     grep -v '^#' secrets/generated-secrets.txt
   } > .env
   chmod 600 .env
-fi
 chown -R jiangruan:jiangruan "$DEST"
 su jiangruan -s /bin/bash -c "cd $DEST && node dist/src/migrate.js"
 su postgres -c "psql -d jiangruan_account -f $DEST/scripts/harden.sql"
