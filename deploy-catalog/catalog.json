@@ -1,0 +1,620 @@
+{
+ "catalog": "fridge-foods",
+ "version": 1,
+ "updated": "2026-12-04",
+ "zoneTypes": [
+  "冷藏",
+  "零度保鲜",
+  "冷冻",
+  "果菜",
+  "母婴",
+  "干区",
+  "变温",
+  "门区"
+ ],
+ "items": [
+  {
+   "id": "fresh-milk",
+   "name": "鲜牛奶",
+   "aliases": [
+    "牛奶",
+    "纯牛奶"
+   ],
+   "group": "乳品蛋",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 7,
+    "零度保鲜": 7
+   },
+   "magnet": "milk"
+  },
+  {
+   "id": "yogurt",
+   "name": "酸奶",
+   "aliases": [
+    "酸牛奶"
+   ],
+   "group": "乳品蛋",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 14,
+    "零度保鲜": 14
+   }
+  },
+  {
+   "id": "egg",
+   "name": "鸡蛋",
+   "aliases": [
+    "鸡子儿"
+   ],
+   "group": "乳品蛋",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 30,
+    "零度保鲜": 30
+   },
+   "magnet": "egg"
+  },
+  {
+   "id": "cheese",
+   "name": "奶酪",
+   "aliases": [
+    "芝士",
+    "起司"
+   ],
+   "group": "乳品蛋",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 30,
+    "零度保鲜": 30,
+    "冷冻": 180
+   }
+  },
+  {
+   "id": "butter",
+   "name": "黄油",
+   "aliases": [
+    "牛油"
+   ],
+   "group": "乳品蛋",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 60,
+    "零度保鲜": 60,
+    "冷冻": 180
+   }
+  },
+  {
+   "id": "fresh-pork",
+   "name": "鲜猪肉",
+   "aliases": [
+    "猪肉"
+   ],
+   "group": "肉禽水产",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 2,
+    "冷冻": 120
+   }
+  },
+  {
+   "id": "fresh-beef",
+   "name": "鲜牛肉",
+   "aliases": [
+    "牛肉"
+   ],
+   "group": "肉禽水产",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 3,
+    "冷冻": 180
+   }
+  },
+  {
+   "id": "chicken",
+   "name": "鸡肉",
+   "aliases": [
+    "整鸡",
+    "鸡"
+   ],
+   "group": "肉禽水产",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 2,
+    "冷冻": 270
+   }
+  },
+  {
+   "id": "fish",
+   "name": "鱼",
+   "aliases": [
+    "鲜鱼",
+    "鱼肉"
+   ],
+   "group": "肉禽水产",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 1,
+    "冷冻": 90
+   }
+  },
+  {
+   "id": "shrimp",
+   "name": "虾",
+   "aliases": [
+    "鲜虾",
+    "大虾",
+    "虾仁"
+   ],
+   "group": "肉禽水产",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 1,
+    "冷冻": 90
+   }
+  },
+  {
+   "id": "ham-sausage",
+   "name": "火腿/香肠",
+   "aliases": [
+    "火腿肠",
+    "香肠"
+   ],
+   "group": "肉禽水产",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 5,
+    "冷冻": 30
+   }
+  },
+  {
+   "id": "bacon",
+   "name": "培根",
+   "aliases": [],
+   "group": "肉禽水产",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 7,
+    "冷冻": 30
+   }
+  },
+  {
+   "id": "leafy-greens",
+   "name": "绿叶菜",
+   "aliases": [
+    "青菜",
+    "叶菜"
+   ],
+   "group": "果蔬",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 3,
+    "零度保鲜": 5
+   }
+  },
+  {
+   "id": "broccoli",
+   "name": "西兰花",
+   "aliases": [
+    "西蓝花",
+    "绿菜花"
+   ],
+   "group": "果蔬",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 4,
+    "零度保鲜": 5,
+    "冷冻": 90
+   },
+   "magnet": "broccoli"
+  },
+  {
+   "id": "carrot",
+   "name": "胡萝卜",
+   "aliases": [
+    "红萝卜"
+   ],
+   "group": "果蔬",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 14,
+    "零度保鲜": 14,
+    "果菜": 14,
+    "冷冻": 90
+   },
+   "magnet": "carrot"
+  },
+  {
+   "id": "tomato",
+   "name": "番茄",
+   "aliases": [
+    "西红柿"
+   ],
+   "group": "果蔬",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 5,
+    "零度保鲜": 5
+   }
+  },
+  {
+   "id": "cucumber",
+   "name": "黄瓜",
+   "aliases": [
+    "青瓜"
+   ],
+   "group": "果蔬",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 5,
+    "零度保鲜": 5,
+    "果菜": 5
+   }
+  },
+  {
+   "id": "strawberry",
+   "name": "草莓",
+   "aliases": [],
+   "group": "果蔬",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 2,
+    "零度保鲜": 3
+   },
+   "magnet": "strawberry"
+  },
+  {
+   "id": "grape",
+   "name": "葡萄",
+   "aliases": [
+    "提子"
+   ],
+   "group": "果蔬",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 5,
+    "零度保鲜": 7
+   }
+  },
+  {
+   "id": "apple",
+   "name": "苹果",
+   "aliases": [],
+   "group": "果蔬",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 30,
+    "零度保鲜": 30,
+    "果菜": 30
+   }
+  },
+  {
+   "id": "lemon",
+   "name": "柠檬",
+   "aliases": [],
+   "group": "果蔬",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 21,
+    "零度保鲜": 21,
+    "果菜": 21
+   }
+  },
+  {
+   "id": "scallion-ginger",
+   "name": "葱姜",
+   "aliases": [
+    "小葱",
+    "大葱",
+    "生姜",
+    "姜"
+   ],
+   "group": "果蔬",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 14,
+    "零度保鲜": 14,
+    "果菜": 14
+   }
+  },
+  {
+   "id": "tofu",
+   "name": "豆腐",
+   "aliases": [],
+   "group": "主食豆制品",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 2
+   }
+  },
+  {
+   "id": "soy-milk",
+   "name": "豆浆",
+   "aliases": [
+    "豆奶"
+   ],
+   "group": "主食豆制品",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 2
+   }
+  },
+  {
+   "id": "toast",
+   "name": "吐司面包",
+   "aliases": [
+    "面包",
+    "吐司"
+   ],
+   "group": "主食豆制品",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 5,
+    "冷冻": 30
+   },
+   "magnet": "toast"
+  },
+  {
+   "id": "cooked-rice",
+   "name": "熟米饭",
+   "aliases": [
+    "剩米饭",
+    "米饭"
+   ],
+   "group": "主食豆制品",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 2,
+    "冷冻": 30
+   }
+  },
+  {
+   "id": "fresh-noodles",
+   "name": "鲜面条",
+   "aliases": [
+    "面条",
+    "手擀面"
+   ],
+   "group": "主食豆制品",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 3,
+    "冷冻": 30
+   }
+  },
+  {
+   "id": "juice",
+   "name": "果汁",
+   "aliases": [],
+   "group": "饮品调味",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 7
+   }
+  },
+  {
+   "id": "ketchup",
+   "name": "番茄酱",
+   "aliases": [],
+   "group": "饮品调味",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 180
+   }
+  },
+  {
+   "id": "salad-dressing",
+   "name": "沙拉酱",
+   "aliases": [],
+   "group": "饮品调味",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 60
+   }
+  },
+  {
+   "id": "soy-sauce",
+   "name": "酱油",
+   "aliases": [
+    "生抽",
+    "老抽"
+   ],
+   "group": "饮品调味",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷藏",
+   "days": {
+    "冷藏": 180
+   }
+  },
+  {
+   "id": "frozen-dumplings",
+   "name": "速冻饺子",
+   "aliases": [
+    "饺子",
+    "水饺"
+   ],
+   "group": "冷冻预制",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷冻",
+   "days": {
+    "冷冻": 90
+   }
+  },
+  {
+   "id": "ice-cream",
+   "name": "冰淇淋",
+   "aliases": [
+    "冰激凌",
+    "雪糕"
+   ],
+   "group": "冷冻预制",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷冻",
+   "days": {
+    "冷冻": 60
+   }
+  },
+  {
+   "id": "frozen-corn",
+   "name": "冷冻玉米粒",
+   "aliases": [
+    "玉米粒",
+    "冻玉米"
+   ],
+   "group": "冷冻预制",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "冷冻",
+   "days": {
+    "冷冻": 180
+   }
+  },
+  {
+   "id": "breast-milk",
+   "name": "母乳",
+   "aliases": [],
+   "group": "母婴",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "母婴",
+   "days": {
+    "冷藏": 4,
+    "母婴": 4,
+    "冷冻": 180
+   }
+  },
+  {
+   "id": "formula-prepared",
+   "name": "配方奶（已冲调）",
+   "aliases": [
+    "配方奶",
+    "奶粉（已冲）"
+   ],
+   "group": "母婴",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "母婴",
+   "days": {
+    "冷藏": 1,
+    "母婴": 1
+   }
+  },
+  {
+   "id": "baby-food",
+   "name": "自制辅食",
+   "aliases": [
+    "辅食",
+    "宝宝辅食"
+   ],
+   "group": "母婴",
+   "categoryCode": "",
+   "gtin": "",
+   "spec": "",
+   "suggestZone": "母婴",
+   "days": {
+    "冷藏": 2,
+    "母婴": 2,
+    "冷冻": 30
+   }
+  }
+ ]
+}
