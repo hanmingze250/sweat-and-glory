@@ -1,8 +1,8 @@
 {
  "catalog": "fridge-foods",
- "version": 1,
+ "version": 2,
  "file": "catalog.json",
- "sha256": "46b17200e2c1902e7c1d5d7b5ae1ccc0d9f05d3412b18a8494e32551dde6e14a",
- "bytes": 9834,
- "count": 37
+ "sha256": "99a44d0c1de38c655a92b78306d9317e855ce6f692363f817e1e119ed5324dbc",
+ "bytes": 18806,
+ "count": 74
 }
