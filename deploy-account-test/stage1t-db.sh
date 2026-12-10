@@ -15,17 +15,14 @@ if [ ! -f "$DEST/.dbpass" ]; then
   chmod 600 "$DEST/.dbpass"
 fi
 DBPASS=$(cat "$DEST/.dbpass")
-su postgres -c "psql -v ON_ERROR_STOP=1 -v dbpass='$DBPASS'" <<'SQL'
-DO $do$
-BEGIN
-  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'jiangruan_account_test') THEN
-    CREATE ROLE jiangruan_account_test LOGIN PASSWORD :'dbpass';
-  ELSE
-    ALTER ROLE jiangruan_account_test WITH LOGIN PASSWORD :'dbpass';
-  END IF;
-END
-$do$;
-SQL
+# DBPASS is [A-Za-z0-9] only (see generator above), safe to embed in SQL single quotes.
+# Do NOT use psql :'var' here: variable interpolation does not happen inside the
+# dollar-quoted DO body, which is exactly the 2026-12-10 stage1t failure.
+if su postgres -c "psql -tAc \"SELECT 1 FROM pg_roles WHERE rolname='jiangruan_account_test'\"" | grep -q 1; then
+  su postgres -c "psql -v ON_ERROR_STOP=1 -c \"ALTER ROLE jiangruan_account_test WITH LOGIN PASSWORD '$DBPASS'\""
+else
+  su postgres -c "psql -v ON_ERROR_STOP=1 -c \"CREATE ROLE jiangruan_account_test LOGIN PASSWORD '$DBPASS'\""
+fi
 if ! su postgres -c "psql -tAc \"SELECT 1 FROM pg_database WHERE datname='jiangruan_account_test'\"" | grep -q 1; then
   su postgres -c "createdb -O jiangruan_account_test jiangruan_account_test"
 fi
