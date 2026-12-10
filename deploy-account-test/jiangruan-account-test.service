@@ -1,0 +1,20 @@
+[Unit]
+Description=Jiangruan Account Service TEST (江软新兴账号联调实例)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=jiangruan
+WorkingDirectory=/opt/jiangruan-account-test
+EnvironmentFile=/opt/jiangruan-account-test/.env
+ExecStart=/usr/bin/node /opt/jiangruan-account-test/dist/src/server.js
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/jiangruan-account-test/backups
+
+[Install]
+WantedBy=multi-user.target
