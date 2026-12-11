@@ -8,6 +8,19 @@ const PUBLIC_PATHS = [/^\/v1\/health$/, /^\/v1\/captcha$/, /^\/v1\/auth\/(regist
 export async function buildApp(pool, cfg) {
     const app = Fastify({ trustProxy: ['127.0.0.1'], logger: { redact: ['req.headers.authorization', 'req.body.password', 'req.body.oldPassword', 'req.body.newPassword'] } });
     await app.register(rateLimit, { max: 300, timeWindow: '1 minute' });
+    // 支付宝异步通知是 application/x-www-form-urlencoded：统一解析为字段对象（其余回调仍走 JSON）。
+    // 验签须用解码后的字段原值，故在此按 URLSearchParams 语义解码，不保留原始串。
+    app.addContentTypeParser('application/x-www-form-urlencoded', { parseAs: 'string' }, (_req, body, done) => {
+        try {
+            const out = {};
+            for (const [k, v] of new URLSearchParams(body))
+                out[k] = v;
+            done(null, out);
+        }
+        catch (e) {
+            done(e);
+        }
+    });
     app.setErrorHandler((e, req, reply) => {
         if (e.validation) {
             return reply.code(400).send({ code: 'VALIDATION_FAILED', message: '请求参数不正确', requestId: req.id });

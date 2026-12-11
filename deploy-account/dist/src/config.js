@@ -40,6 +40,7 @@ export function configFromKeyMaterial(databaseUrl, k, overrides = {}) {
         phoneHmacKey: Buffer.from(k.phoneHmacKeyHex, 'hex'),
         mockPaySecret: k.mockPaySecret,
         adminToken: k.adminToken,
+        alipay: null,
         accessTokenTtlSec: 15 * 60,
         refreshTokenTtlSec: 30 * 24 * 3600,
         credentialTtlSec: 180 * 24 * 3600,
@@ -49,6 +50,32 @@ export function configFromKeyMaterial(databaseUrl, k, overrides = {}) {
         weakPasswordDict: loadWeakDict(),
         ...overrides,
     };
+}
+/**
+ * 支付宝配置装载：ALIPAY_APP_ID / ALIPAY_PRIVATE_KEY_PATH / ALIPAY_PUBLIC_KEY_PATH / ALIPAY_NOTIFY_URL
+ * 四项齐全且密钥文件可读才算已配置；缺任一或读失败返回 null（渠道保持未配置、回 501，不阻断服务启动）。
+ * ALIPAY_GATEWAY 缺省官方网关；ALIPAY_SELLER_ID 缺省本公司商户号。
+ */
+export function loadAlipayFromEnv() {
+    const appId = process.env.ALIPAY_APP_ID;
+    const privPath = process.env.ALIPAY_PRIVATE_KEY_PATH;
+    const pubPath = process.env.ALIPAY_PUBLIC_KEY_PATH;
+    const notifyUrl = process.env.ALIPAY_NOTIFY_URL;
+    if (!appId || !privPath || !pubPath || !notifyUrl)
+        return null;
+    try {
+        return {
+            appId,
+            sellerId: process.env.ALIPAY_SELLER_ID ?? '2088980978105436',
+            privateKey: createPrivateKey(readFileSync(privPath, 'utf8')),
+            alipayPublicKey: createPublicKey(readFileSync(pubPath, 'utf8')),
+            notifyUrl,
+            gateway: process.env.ALIPAY_GATEWAY ?? 'https://openapi.alipay.com/gateway.do',
+        };
+    }
+    catch {
+        return null;
+    }
 }
 export function loadConfigFromEnv() {
     const read = (p) => readFileSync(p, 'utf8');
@@ -64,5 +91,6 @@ export function loadConfigFromEnv() {
     }, {
         port: Number(process.env.PORT ?? 8388),
         host: process.env.HOST ?? '127.0.0.1',
+        alipay: loadAlipayFromEnv(),
     });
 }
