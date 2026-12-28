@@ -1,0 +1,7 @@
+[Unit]
+Description=Daily wallpapers traffic summary
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/jr-wallpapers-stats.sh
