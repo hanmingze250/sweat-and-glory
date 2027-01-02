@@ -3,7 +3,7 @@
 # stage 0: probe serving paths (read-only). stage 1: pull+verify+place (needs DOCROOT filled from stage 0).
 BASE="https://cdn.jsdelivr.net/gh/hanmingze250/sweat-and-glory@84d560020befa2cee1a645666d38b95d59e213ba/transit-privacy-sg"
 RAW="https://raw.githubusercontent.com/hanmingze250/sweat-and-glory/84d560020befa2cee1a645666d38b95d59e213ba/transit-privacy-sg"
-DOCROOT="__DOCROOT__"
+DOCROOT="/var/www/html"
 stage="$1"
 if [ "$stage" = "0" ]; then
   echo "== host =="; hostname; whoami; pwd
@@ -15,7 +15,8 @@ if [ "$stage" = "0" ]; then
   grep -rn "root " /etc/nginx/sites-enabled/ /etc/nginx/conf.d/ 2>/dev/null | head -20
   echo "STAGE0_DONE"
 elif [ "$stage" = "1" ]; then
-  if [ "$DOCROOT" = "__DOCROOT__" ]; then echo "STAGE1_ABORT docroot-not-set"; exit 1; fi
+  echo "== docroot listing (before) =="; ls /var/www/html | head -30
+  echo "== root lines in live config =="; grep -n "root" /etc/nginx/sites-available/default | head -10
   mkdir -p /tmp/sg-priv && cd /tmp/sg-priv || exit 1
   for f in index en ja zh-hant; do
     curl -fsSL "$BASE/$f.html" -o "$f.html" || curl -fsSL "$RAW/$f.html" -o "$f.html" || { echo "STAGE1_ABORT pull-$f"; exit 1; }
